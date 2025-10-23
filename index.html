@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Cliente - Indústria XYZ</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        form {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        fieldset {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            padding: 15px;
+        }
+        legend {
+            font-weight: bold;
+            color: #333;
+            padding: 0 5px;
+        }
+        div {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box; /* Garante que o padding não afete a largura total */
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .radio-group label,
+        .checkbox-group label {
+            font-weight: normal;
+            display: inline-block;
+            margin-right: 15px;
+        }
+        button {
+            background-color: #0056b3;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button[type="reset"] {
+            background-color: #6c757d;
+            margin-left: 10px;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Formulário de Cadastro de Novo Cliente</h1>
+    <p>Preencha os dados abaixo para registrar sua empresa em nosso sistema.</p>
+
+    <form action="/processar-cadastro" method="POST">
+
+        <fieldset>
+            <legend>Dados da Empresa</legend>
+            
+            <div>
+                <label for="razao_social">Razão Social:</label>
+                <input type="text" id="razao_social" name="razao_social" required>
+            </div>
+
+            <div>
+                <label for="cnpj">CNPJ:</label>
+                <input type="text" id="cnpj" name="cnpj" 
+                       placeholder="00.000.000/0001-00" 
+                       pattern="\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}"
+                       maxlength="18" required>
+            </div>
+
+            <div>
+                <label for="setor_industrial">Setor Industrial:</label>
+                <select id="setor_industrial" name="setor_industrial" required>
+                    <option value="">-- Selecione o setor --</option>
+                    <option value="automotivo">Automotivo</option>
+                    <option value="quimico">Químico</option>
+                    <option value="alimentos_bebidas">Alimentos e Bebidas</option>
+                    <option value="mineracao">Mineração</option>
+                    <option value="siderurgia">Siderurgia</option>
+                    <option value="outro">Outro</option>
+                </select>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Dados do Contato Principal</legend>
+
+            <div>
+                <label for="nome_contato">Nome Completo:</label>
+                <input type="text" id="nome_contato" name="nome_contato" required>
+            </div>
+
+            <div>
+                <label for="email_contato">E-mail Corporativo:</label>
+                <input type="email" id="email_contato" name="email_contato" 
+                       placeholder="nome@suaempresa.com" required>
+            </div>
+
+            <div>
+                <label for="telefone_contato">Telefone (com DDD):</label>
+                <input type="tel" id="telefone_contato" name="telefone_contato" 
+                       placeholder="(XX) XXXXX-XXXX" 
+                       pattern="\(\d{2}\) \d{4,5}-\d{4}" required>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Preferências de Serviço</legend>
+
+            <div>
+                <p>Quais serviços de seu interesse? (Marque todos que aplicar)</p>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="serv_manutencao" name="servicos_interesse[]" value="manutencao">
+                    <label for="serv_manutencao">Manutenção Preditiva/Corretiva</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="serv_equipamentos" name="servicos_interesse[]" value="equipamentos">
+                    <label for="serv_equipamentos">Aquisição de Novos Equipamentos</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="serv_consultoria" name="servicos_interesse[]" value="consultoria">
+                    <label for="serv_consultoria">Consultoria e Otimização de Processos</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="serv_pecas" name="servicos_interesse[]" value="pecas">
+                    <label for="serv_pecas">Peças de Reposição</label>
+                </div>
+            </div>
+
+            <div>
+                <p>Qual o canal de contato preferencial?</p>
+                <div class="radio-group">
+                    <input type="radio" id="pref_email" name="canal_preferencial" value="email" checked>
+                    <label for="pref_email">E-mail</label>
+                </div>
+                <div class="radio-group">
+                    <input type="radio" id="pref_telefone" name="canal_preferencial" value="telefone">
+                    <label for="pref_telefone">Telefone</label>
+                </div>
+                <div class="radio-group">
+                    <input type="radio" id="pref_whatsapp" name="canal_preferencial" value="whatsapp">
+                    <label for="pref_whatsapp">WhatsApp</label>
+                </div>
+            </div>
+
+            <div>
+                <label for="observacoes">Observações / Detalhes da Demanda:</label>
+                <textarea id="observacoes" name="observacoes" rows="5" 
+                          placeholder="Descreva brevemente sua necessidade atual..."></textarea>
+            </div>
+
+        </fieldset>
+
+        <div>
+            <button type="submit">Cadastrar Cliente</button>
+            <button type="reset">Limpar Formulário</button>
+        </div>
+
+    </form>
+
+</body>
+</html>
